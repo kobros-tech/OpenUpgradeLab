@@ -1,0 +1,623 @@
+{
+  "$defs": {
+    "ClaimAgreement": {
+      "enum": [
+        "agrees",
+        "contradicts",
+        "unsupported",
+        "absent"
+      ],
+      "title": "ClaimAgreement",
+      "type": "string"
+    },
+    "Confidence": {
+      "enum": [
+        "exact",
+        "heuristic"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "DependencyReadiness": {
+      "enum": [
+        "ready",
+        "waiting",
+        "uncertain",
+        "blocked"
+      ],
+      "title": "DependencyReadiness",
+      "type": "string"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "Fingerprint": {
+      "properties": {
+        "combined": {
+          "title": "Combined",
+          "type": "string"
+        },
+        "obligation": {
+          "title": "Obligation",
+          "type": "string"
+        },
+        "work": {
+          "title": "Work",
+          "type": "string"
+        }
+      },
+      "required": [
+        "work",
+        "obligation",
+        "combined"
+      ],
+      "title": "Fingerprint",
+      "type": "object"
+    },
+    "IntegrationDim": {
+      "properties": {
+        "covering_prs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Covering Prs",
+          "type": "array"
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode",
+          "default": "tip"
+        },
+        "regeneration_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "const": "unknown",
+              "type": "string"
+            }
+          ],
+          "default": "unknown",
+          "title": "Regeneration Required"
+        },
+        "revision_subjects": {
+          "items": {
+            "$ref": "#/$defs/RevisionSubject"
+          },
+          "title": "Revision Subjects",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/IntegrationStatus"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "IntegrationDim",
+      "type": "object"
+    },
+    "IntegrationStatus": {
+      "enum": [
+        "in_base",
+        "not_applicable",
+        "not_attempted",
+        "clean",
+        "conflict_generated_only",
+        "conflict",
+        "git_dependency_missing",
+        "excluded",
+        "stale",
+        "unknown",
+        "revision_pending"
+      ],
+      "title": "IntegrationStatus",
+      "type": "string"
+    },
+    "MigrationDim": {
+      "properties": {
+        "claim": {
+          "default": "none",
+          "title": "Claim",
+          "type": "string"
+        },
+        "claim_agreement": {
+          "$ref": "#/$defs/ClaimAgreement",
+          "default": "absent"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence",
+          "default": "heuristic"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "handled_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "unknown",
+              "type": "string"
+            }
+          ],
+          "default": "unknown",
+          "title": "Handled Ratio"
+        },
+        "shared_impact": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Impact",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/MigrationStatus"
+        },
+        "work_location": {
+          "$ref": "#/$defs/WorkLocation",
+          "default": "none"
+        },
+        "work_strength": {
+          "$ref": "#/$defs/WorkStrength",
+          "default": "none"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "MigrationDim",
+      "type": "object"
+    },
+    "MigrationStatus": {
+      "enum": [
+        "unknown",
+        "not_required",
+        "not_started",
+        "in_progress",
+        "partial",
+        "complete"
+      ],
+      "title": "MigrationStatus",
+      "type": "string"
+    },
+    "Mode": {
+      "enum": [
+        "tip",
+        "anchor"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "Overall": {
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/OverallStatus"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "title": "Overall",
+      "type": "object"
+    },
+    "OverallStatus": {
+      "description": "Derived for display only; never an input to any metric (design 5.4).",
+      "enum": [
+        "to_do",
+        "in_progress",
+        "partial",
+        "done",
+        "nothing_to_do",
+        "blocked",
+        "failed",
+        "unknown"
+      ],
+      "title": "OverallStatus",
+      "type": "string"
+    },
+    "Relation": {
+      "enum": [
+        "existing",
+        "new",
+        "renamed",
+        "merged",
+        "removed"
+      ],
+      "title": "Relation",
+      "type": "string"
+    },
+    "RelationOutcome": {
+      "enum": [
+        "L2",
+        "L2n",
+        "L2r",
+        "L2m",
+        "removed_ok",
+        "removed_referenced",
+        "unexpected_missing"
+      ],
+      "title": "RelationOutcome",
+      "type": "string"
+    },
+    "RevisionSubject": {
+      "properties": {
+        "change_kind": {
+          "enum": [
+            "add",
+            "modify",
+            "delete",
+            "rename"
+          ],
+          "title": "Change Kind",
+          "type": "string"
+        },
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/IntegrationStatus"
+        }
+      },
+      "required": [
+        "pr",
+        "change_kind",
+        "status"
+      ],
+      "title": "RevisionSubject",
+      "type": "object"
+    },
+    "ScriptExecution": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/ScriptState"
+        }
+      },
+      "required": [
+        "path",
+        "state"
+      ],
+      "title": "ScriptExecution",
+      "type": "object"
+    },
+    "ScriptState": {
+      "enum": [
+        "executed",
+        "invoked_incomplete",
+        "not_invoked",
+        "not_due",
+        "unknown"
+      ],
+      "title": "ScriptState",
+      "type": "string"
+    },
+    "Timestamps": {
+      "description": "Author, committer and first-observed dates are kept apart (design 10.4).",
+      "properties": {
+        "first_authored_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Authored At"
+        },
+        "first_committed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Committed At"
+        },
+        "first_observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Observed At"
+        },
+        "first_validated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Validated At"
+        },
+        "left_censored": {
+          "default": false,
+          "title": "Left Censored",
+          "type": "boolean"
+        }
+      },
+      "title": "Timestamps",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    },
+    "Universe": {
+      "enum": [
+        "existing",
+        "new",
+        "deleted"
+      ],
+      "title": "Universe",
+      "type": "string"
+    },
+    "ValidationDim": {
+      "properties": {
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "l3_provisional": {
+          "default": true,
+          "title": "L3 Provisional",
+          "type": "boolean"
+        },
+        "observed_level": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Level"
+        },
+        "relation_outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "script_execution": {
+          "items": {
+            "$ref": "#/$defs/ScriptExecution"
+          },
+          "title": "Script Execution",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ValidationStatus"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ValidationDim",
+      "type": "object"
+    },
+    "ValidationStatus": {
+      "enum": [
+        "none",
+        "loaded",
+        "updated",
+        "completed",
+        "tested",
+        "asserted",
+        "failed",
+        "stale",
+        "no_evidence",
+        "unknown"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    },
+    "WorkLocation": {
+      "enum": [
+        "merged",
+        "open_pr",
+        "both",
+        "none"
+      ],
+      "title": "WorkLocation",
+      "type": "string"
+    },
+    "WorkStrength": {
+      "enum": [
+        "strong",
+        "medium",
+        "none"
+      ],
+      "title": "WorkStrength",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "dependency_readiness": {
+      "$ref": "#/$defs/DependencyReadiness",
+      "default": "uncertain"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "external_dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Dependencies",
+      "type": "array"
+    },
+    "external_ignored": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Ignored",
+      "type": "array"
+    },
+    "fingerprint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Fingerprint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "integration": {
+      "$ref": "#/$defs/IntegrationDim"
+    },
+    "migration": {
+      "$ref": "#/$defs/MigrationDim"
+    },
+    "module": {
+      "title": "Module",
+      "type": "string"
+    },
+    "overall": {
+      "$ref": "#/$defs/Overall"
+    },
+    "relation": {
+      "$ref": "#/$defs/Relation",
+      "default": "existing"
+    },
+    "schema": {
+      "const": "oulab/module-state/v1",
+      "default": "oulab/module-state/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    },
+    "universe": {
+      "$ref": "#/$defs/Universe"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationDim"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "module",
+    "universe",
+    "migration",
+    "integration",
+    "validation",
+    "overall"
+  ],
+  "title": "ModuleState",
+  "type": "object"
+}

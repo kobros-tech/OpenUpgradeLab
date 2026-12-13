@@ -1,0 +1,18 @@
+# Runtime and generated artifacts never belong in this repository (design 14.1).
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# Outputs, work areas, dumps and reports
+out/
+work/
+reports/
+history.jsonl
+*.psql
+*.dump
+*.sql
+*.bundle

@@ -1,0 +1,449 @@
+{
+  "$defs": {
+    "AnchorChecks": {
+      "properties": {
+        "A1": {
+          "title": "A1",
+          "type": "boolean"
+        },
+        "A2": {
+          "title": "A2",
+          "type": "boolean"
+        },
+        "A3": {
+          "title": "A3",
+          "type": "boolean"
+        },
+        "A4": {
+          "title": "A4",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "title": "AnchorChecks",
+      "type": "object"
+    },
+    "AnchorLag": {
+      "properties": {
+        "commits": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commits"
+        },
+        "files_by_kind": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Files By Kind",
+          "type": "object"
+        }
+      },
+      "title": "AnchorLag",
+      "type": "object"
+    },
+    "BuildEnv": {
+      "properties": {
+        "dates": {
+          "const": "pinned",
+          "default": "pinned",
+          "title": "Dates",
+          "type": "string"
+        },
+        "identity": {
+          "const": "pinned",
+          "default": "pinned",
+          "title": "Identity",
+          "type": "string"
+        },
+        "target_branch": {
+          "title": "Target Branch",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_branch"
+      ],
+      "title": "BuildEnv",
+      "type": "object"
+    },
+    "BuildResult": {
+      "properties": {
+        "head": {
+          "title": "Head",
+          "type": "string"
+        },
+        "preflight_tree_equal": {
+          "title": "Preflight Tree Equal",
+          "type": "boolean"
+        },
+        "tree": {
+          "title": "Tree",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tree",
+        "head",
+        "preflight_tree_equal"
+      ],
+      "title": "BuildResult",
+      "type": "object"
+    },
+    "Conflict": {
+      "properties": {
+        "class": {
+          "enum": [
+            "generated",
+            "module_hand",
+            "shared",
+            "claim",
+            "ci"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "module": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "content",
+            "add_add",
+            "delete_modify"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "pr",
+        "path",
+        "class",
+        "type"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "MergeRef": {
+      "properties": {
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "sha": {
+          "title": "Sha",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pr",
+        "sha"
+      ],
+      "title": "MergeRef",
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "tip",
+        "anchor"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "RegenerationEntry": {
+      "properties": {
+        "module": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module"
+        },
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "reason": {
+          "enum": [
+            "conflict_generated_only",
+            "generated_drift",
+            "maps_or_framework_changed"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pr",
+        "reason"
+      ],
+      "title": "RegenerationEntry",
+      "type": "object"
+    },
+    "Tools": {
+      "properties": {
+        "git": {
+          "title": "Git",
+          "type": "string"
+        },
+        "git_aggregator": {
+          "title": "Git Aggregator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "git",
+        "git_aggregator"
+      ],
+      "title": "Tools",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "anchor_checks": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnchorChecks"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "anchor_lag": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnchorLag"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "base": {
+      "title": "Base",
+      "type": "string"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/Conflict"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "env": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BuildEnv"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "excluded": {
+      "items": {
+        "$ref": "#/$defs/MergeRef"
+      },
+      "title": "Excluded",
+      "type": "array"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "merges": {
+      "items": {
+        "$ref": "#/$defs/MergeRef"
+      },
+      "title": "Merges",
+      "type": "array"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode"
+    },
+    "regeneration_required": {
+      "items": {
+        "$ref": "#/$defs/RegenerationEntry"
+      },
+      "title": "Regeneration Required",
+      "type": "array"
+    },
+    "repos_yml": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repos Yml"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BuildResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema": {
+      "const": "oulab/integration-manifest/v1",
+      "default": "oulab/integration-manifest/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "status": {
+      "enum": [
+        "clean",
+        "conflict",
+        "conflict_generated_only",
+        "invalid"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target_tip": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Tip"
+    },
+    "tools": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Tools"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "mode",
+    "base",
+    "status"
+  ],
+  "title": "IntegrationManifest",
+  "type": "object"
+}

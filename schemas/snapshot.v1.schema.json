@@ -1,0 +1,456 @@
+{
+  "$defs": {
+    "CiClaim": {
+      "description": "Upstream CI results are claims, never validation evidence (a green run can test nothing).",
+      "properties": {
+        "conclusion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conclusion"
+        },
+        "head_sha": {
+          "title": "Head Sha",
+          "type": "string"
+        },
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "tests_executed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tests Executed"
+        },
+        "workflow": {
+          "title": "Workflow",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pr",
+        "head_sha",
+        "workflow"
+      ],
+      "title": "CiClaim",
+      "type": "object"
+    },
+    "Completeness": {
+      "properties": {
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "github": {
+          "$ref": "#/$defs/GithubAccess"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "prs_without_metadata": {
+          "default": 0,
+          "title": "Prs Without Metadata",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "complete",
+        "github"
+      ],
+      "title": "Completeness",
+      "type": "object"
+    },
+    "CoverageFileRef": {
+      "properties": {
+        "blob": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blob"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "CoverageFileRef",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "GithubAccess": {
+      "properties": {
+        "authenticated": {
+          "title": "Authenticated",
+          "type": "boolean"
+        },
+        "quota_remaining": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quota Remaining"
+        }
+      },
+      "required": [
+        "authenticated"
+      ],
+      "title": "GithubAccess",
+      "type": "object"
+    },
+    "PRRecord": {
+      "properties": {
+        "base_ref": {
+          "$ref": "#/$defs/SourcedStr"
+        },
+        "head_sha": {
+          "$ref": "#/$defs/SourcedStr"
+        },
+        "merged": {
+          "$ref": "#/$defs/SourcedBool"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/$defs/SourcedStr"
+        }
+      },
+      "required": [
+        "number",
+        "head_sha",
+        "state",
+        "merged",
+        "base_ref"
+      ],
+      "title": "PRRecord",
+      "type": "object"
+    },
+    "Provenance": {
+      "enum": [
+        "observed",
+        "inferred",
+        "missing"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "RepoRef": {
+      "properties": {
+        "repo": {
+          "title": "Repo",
+          "type": "string"
+        },
+        "sha": {
+          "title": "Sha",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "sha"
+      ],
+      "title": "RepoRef",
+      "type": "object"
+    },
+    "SnapshotSources": {
+      "properties": {
+        "coverage_file": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoverageFileRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "odoo_new": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RepoRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "odoo_old": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RepoRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "previous_branch_tip": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Branch Tip"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "title": "SnapshotSources",
+      "type": "object"
+    },
+    "SourcedBool": {
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "SourcedBool",
+      "type": "object"
+    },
+    "SourcedStr": {
+      "description": "A value with provenance. A missing value is never read as a negative (design 7.5).",
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "SourcedStr",
+      "type": "object"
+    },
+    "TargetRef": {
+      "properties": {
+        "branch": {
+          "title": "Branch",
+          "type": "string"
+        },
+        "repo": {
+          "title": "Repo",
+          "type": "string"
+        },
+        "tip_sha": {
+          "title": "Tip Sha",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "branch",
+        "tip_sha"
+      ],
+      "title": "TargetRef",
+      "type": "object"
+    },
+    "TrackerClaim": {
+      "properties": {
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "module",
+        "pr"
+      ],
+      "title": "TrackerClaim",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "ci_claims": {
+      "items": {
+        "$ref": "#/$defs/CiClaim"
+      },
+      "title": "Ci Claims",
+      "type": "array"
+    },
+    "completeness": {
+      "$ref": "#/$defs/Completeness"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "global_fingerprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Global Fingerprint"
+    },
+    "prs": {
+      "items": {
+        "$ref": "#/$defs/PRRecord"
+      },
+      "title": "Prs",
+      "type": "array"
+    },
+    "schema": {
+      "const": "oulab/snapshot/v1",
+      "default": "oulab/snapshot/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "sources": {
+      "$ref": "#/$defs/SnapshotSources"
+    },
+    "tracker_claims": {
+      "items": {
+        "$ref": "#/$defs/TrackerClaim"
+      },
+      "title": "Tracker Claims",
+      "type": "array"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "sources",
+    "completeness"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

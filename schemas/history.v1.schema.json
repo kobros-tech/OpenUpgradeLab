@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "ComparabilityKey": {
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "runner_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner Class"
+        },
+        "transition": {
+          "title": "Transition",
+          "type": "string"
+        },
+        "universe_hash": {
+          "title": "Universe Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transition",
+        "mode",
+        "universe_hash"
+      ],
+      "title": "ComparabilityKey",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "tip",
+        "anchor"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "ModuleDigest": {
+      "properties": {
+        "combined_fp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Combined Fp"
+        },
+        "integration": {
+          "title": "Integration",
+          "type": "string"
+        },
+        "migration": {
+          "title": "Migration",
+          "type": "string"
+        },
+        "validation": {
+          "title": "Validation",
+          "type": "string"
+        },
+        "work_fp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Work Fp"
+        }
+      },
+      "required": [
+        "migration",
+        "integration",
+        "validation"
+      ],
+      "title": "ModuleDigest",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "comparability_key": {
+      "$ref": "#/$defs/ComparabilityKey"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "modules": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ModuleDigest"
+      },
+      "title": "Modules",
+      "type": "object"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema": {
+      "const": "oulab/history/v1",
+      "default": "oulab/history/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "run_id",
+    "observed_at",
+    "comparability_key"
+  ],
+  "title": "HistoryEntry",
+  "type": "object"
+}

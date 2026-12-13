@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "Exclusion": {
+      "properties": {
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pr",
+        "reason"
+      ],
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "tip",
+        "anchor"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "PlannedPr": {
+      "properties": {
+        "head_sha": {
+          "title": "Head Sha",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "reason": {
+          "default": "selected",
+          "enum": [
+            "selected",
+            "revises_existing_work",
+            "stack_ancestor"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "head_sha"
+      ],
+      "title": "PlannedPr",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "exclusions": {
+      "items": {
+        "$ref": "#/$defs/Exclusion"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    },
+    "external_declared": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Declared",
+      "type": "array"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "maximal_heads": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Maximal Heads",
+      "type": "array"
+    },
+    "modes": {
+      "items": {
+        "$ref": "#/$defs/Mode"
+      },
+      "title": "Modes",
+      "type": "array"
+    },
+    "order": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Order",
+      "type": "array"
+    },
+    "schema": {
+      "const": "oulab/migration-plan/v1",
+      "default": "oulab/migration-plan/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "scope_modules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope Modules",
+      "type": "array"
+    },
+    "selected": {
+      "items": {
+        "$ref": "#/$defs/PlannedPr"
+      },
+      "title": "Selected",
+      "type": "array"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition"
+  ],
+  "title": "MigrationPlan",
+  "type": "object"
+}

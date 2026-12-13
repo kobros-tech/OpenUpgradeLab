@@ -1,0 +1,374 @@
+{
+  "$defs": {
+    "Compared": {
+      "properties": {
+        "columns": {
+          "default": 0,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "schemas": {
+          "default": 0,
+          "title": "Schemas",
+          "type": "integer"
+        },
+        "tables": {
+          "default": 0,
+          "title": "Tables",
+          "type": "integer"
+        }
+      },
+      "title": "Compared",
+      "type": "object"
+    },
+    "Difference": {
+      "properties": {
+        "arm": {
+          "title": "Arm",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "rows_differ": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rows Differ"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table"
+        }
+      },
+      "required": [
+        "arm",
+        "kind"
+      ],
+      "title": "Difference",
+      "type": "object"
+    },
+    "DigestInfo": {
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "default": "sha256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "canonical": {
+          "const": "oulab-digest/v1",
+          "default": "oulab-digest/v1",
+          "title": "Canonical",
+          "type": "string"
+        },
+        "postgres_major": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Postgres Major"
+        }
+      },
+      "title": "DigestInfo",
+      "type": "object"
+    },
+    "EmigBuild": {
+      "properties": {
+        "manifest_hash": {
+          "title": "Manifest Hash",
+          "type": "string"
+        },
+        "tree": {
+          "title": "Tree",
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest_hash",
+        "tree"
+      ],
+      "title": "EmigBuild",
+      "type": "object"
+    },
+    "EmigDecision": {
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "staged_allowed": {
+          "title": "Staged Allowed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "staged_allowed",
+        "reason"
+      ],
+      "title": "EmigDecision",
+      "type": "object"
+    },
+    "EmigScope": {
+      "properties": {
+        "arms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Arms",
+          "type": "array"
+        },
+        "compared": {
+          "$ref": "#/$defs/Compared"
+        },
+        "differences": {
+          "items": {
+            "$ref": "#/$defs/Difference"
+          },
+          "title": "Differences",
+          "type": "array"
+        },
+        "full_equivalence": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "const": "inconclusive",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Full Equivalence",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "scoped_equivalence": {
+          "items": {
+            "$ref": "#/$defs/ScopedEquivalence"
+          },
+          "title": "Scoped Equivalence",
+          "type": "array"
+        },
+        "volatile_set": {
+          "$ref": "#/$defs/VolatileSet"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "EmigScope",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "ScopedEquivalence": {
+      "properties": {
+        "arms": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "const": "inconclusive",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Arms",
+          "type": "object"
+        },
+        "row_filters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Row Filters",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "title": "ScopedEquivalence",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    },
+    "VolatileColumn": {
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "table": {
+          "title": "Table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "table",
+        "column"
+      ],
+      "title": "VolatileColumn",
+      "type": "object"
+    },
+    "VolatileSet": {
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/VolatileColumn"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "tables_not_on_runtime_list": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tables Not On Runtime List",
+          "type": "array"
+        },
+        "tables_on_runtime_list": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tables On Runtime List",
+          "type": "array"
+        }
+      },
+      "title": "VolatileSet",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "build": {
+      "$ref": "#/$defs/EmigBuild"
+    },
+    "decision": {
+      "$ref": "#/$defs/EmigDecision"
+    },
+    "digest": {
+      "$ref": "#/$defs/DigestInfo"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "schema": {
+      "const": "oulab/emig-report/v1",
+      "default": "oulab/emig-report/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "scopes": {
+      "items": {
+        "$ref": "#/$defs/EmigScope"
+      },
+      "title": "Scopes",
+      "type": "array"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "build",
+    "decision"
+  ],
+  "title": "EmigReport",
+  "type": "object"
+}

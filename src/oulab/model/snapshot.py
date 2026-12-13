@@ -1,0 +1,78 @@
+"""oulab/snapshot/v1 (design 12.3, with CI claims from Phase 3 amendment F-2)."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from oulab.model.common import Document, SourcedBool, SourcedStr
+
+
+class RepoRef(BaseModel):
+    repo: str
+    sha: str
+
+
+class TargetRef(BaseModel):
+    repo: str
+    branch: str
+    tip_sha: str
+
+
+class CoverageFileRef(BaseModel):
+    path: str
+    blob: str | None = None
+
+
+class SnapshotSources(BaseModel):
+    target: TargetRef
+    previous_branch_tip: str | None = None
+    odoo_old: RepoRef | None = None
+    odoo_new: RepoRef | None = None
+    coverage_file: CoverageFileRef | None = None
+
+
+class PRRecord(BaseModel):
+    number: int
+    head_sha: SourcedStr
+    state: SourcedStr
+    merged: SourcedBool
+    base_ref: SourcedStr
+
+
+class TrackerClaim(BaseModel):
+    module: str
+    pr: int
+
+
+class CiClaim(BaseModel):
+    """Upstream CI results are claims, never validation evidence (a green run can test nothing)."""
+
+    pr: int
+    head_sha: str
+    workflow: str
+    conclusion: str | None = None
+    tests_executed: int | None = None  # None means unknown
+
+
+class GithubAccess(BaseModel):
+    authenticated: bool
+    quota_remaining: int | None = None
+
+
+class Completeness(BaseModel):
+    complete: bool
+    github: GithubAccess
+    prs_without_metadata: int = 0
+    missing_fields: list[str] = Field(default_factory=list)
+
+
+class Snapshot(Document):
+    schema_id: Literal["oulab/snapshot/v1"] = Field("oulab/snapshot/v1", alias="schema")
+    sources: SnapshotSources
+    prs: list[PRRecord] = Field(default_factory=list)
+    tracker_claims: list[TrackerClaim] = Field(default_factory=list)
+    ci_claims: list[CiClaim] = Field(default_factory=list)
+    completeness: Completeness
+    global_fingerprint: str | None = None

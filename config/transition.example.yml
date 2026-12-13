@@ -1,0 +1,28 @@
+# Example transition configuration. The real 19.0 to 20.0 file lives outside this repository.
+transition:
+  from: "19.0"
+  to: "20.0"
+upstream:
+  repo: OCA/OpenUpgrade
+  target_branch: "{to}"
+  previous_branch: "{from}"
+odoo:
+  repo: odoo/odoo
+  old_ref: "{from}"
+  new_ref: "{to}"
+  extra_addons_paths: []
+coverage_file: "docsource/modules{from_n}0-{to_n}0.rst"
+tracker:
+  title: "Migration to version {to}"
+external_policy: assume_unknown   # a declared external closes the scope only, never asserts readiness
+external_declared: []
+stale_after_days: 14
+min_n: 3
+carry_forward: false
+runner_profile:
+  python: null
+  postgres: null
+  image: null
+source_dump:
+  url_or_path: null
+  sha256: null

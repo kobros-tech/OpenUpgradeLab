@@ -1,0 +1,438 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "ModuleRun": {
+      "properties": {
+        "level": {
+          "title": "Level",
+          "type": "string"
+        },
+        "observed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed",
+          "type": "array"
+        },
+        "scripts": {
+          "items": {
+            "$ref": "#/$defs/ScriptExecution"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "tests": {
+          "$ref": "#/$defs/ModuleTests"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "ModuleRun",
+      "type": "object"
+    },
+    "ModuleTests": {
+      "properties": {
+        "executed": {
+          "default": 0,
+          "title": "Executed",
+          "type": "integer"
+        },
+        "passed": {
+          "default": 0,
+          "title": "Passed",
+          "type": "integer"
+        }
+      },
+      "title": "ModuleTests",
+      "type": "object"
+    },
+    "ProcessInfo": {
+      "properties": {
+        "duration_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration S"
+        },
+        "exit_code": {
+          "title": "Exit Code",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "exit_code"
+      ],
+      "title": "ProcessInfo",
+      "type": "object"
+    },
+    "RunBuild": {
+      "properties": {
+        "global_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Global Fingerprint"
+        },
+        "manifest_hash": {
+          "title": "Manifest Hash",
+          "type": "string"
+        },
+        "tree": {
+          "title": "Tree",
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest_hash",
+        "tree"
+      ],
+      "title": "RunBuild",
+      "type": "object"
+    },
+    "RunScope": {
+      "properties": {
+        "closed": {
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "external_declared": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Declared",
+          "type": "array"
+        },
+        "modules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Modules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "closed"
+      ],
+      "title": "RunScope",
+      "type": "object"
+    },
+    "RunnerInfo": {
+      "properties": {
+        "dump_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dump Sha256"
+        },
+        "odoo_new": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Odoo New"
+        },
+        "odoo_old": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Odoo Old"
+        },
+        "openupgradelib": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Openupgradelib"
+        },
+        "postgres": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Postgres"
+        },
+        "python": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Python"
+        }
+      },
+      "title": "RunnerInfo",
+      "type": "object"
+    },
+    "ScriptExecution": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/ScriptState"
+        }
+      },
+      "required": [
+        "path",
+        "state"
+      ],
+      "title": "ScriptExecution",
+      "type": "object"
+    },
+    "ScriptState": {
+      "enum": [
+        "executed",
+        "invoked_incomplete",
+        "not_invoked",
+        "not_due",
+        "unknown"
+      ],
+      "title": "ScriptState",
+      "type": "string"
+    },
+    "TestCounts": {
+      "properties": {
+        "executed": {
+          "title": "Executed",
+          "type": "integer"
+        },
+        "failed": {
+          "title": "Failed",
+          "type": "integer"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "integer"
+        },
+        "skipped": {
+          "title": "Skipped",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "executed",
+        "passed",
+        "failed",
+        "skipped"
+      ],
+      "title": "TestCounts",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "artifacts": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "title": "Artifacts",
+      "type": "object"
+    },
+    "build": {
+      "$ref": "#/$defs/RunBuild"
+    },
+    "criteria": {
+      "additionalProperties": {
+        "enum": [
+          "pass",
+          "fail",
+          "not_evaluated"
+        ],
+        "type": "string"
+      },
+      "title": "Criteria",
+      "type": "object"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "final",
+        "stage",
+        "emig_arm"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "modules": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ModuleRun"
+      },
+      "title": "Modules",
+      "type": "object"
+    },
+    "process": {
+      "$ref": "#/$defs/ProcessInfo"
+    },
+    "relation_outcomes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Relation Outcomes",
+      "type": "object"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runner": {
+      "$ref": "#/$defs/RunnerInfo"
+    },
+    "schema": {
+      "const": "oulab/run-result/v1",
+      "default": "oulab/run-result/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/RunScope"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "tests": {
+      "$ref": "#/$defs/TestCounts"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    },
+    "validity": {
+      "pattern": "^(valid_pass|valid_fail|invalid:[a-z_]+)$",
+      "title": "Validity",
+      "type": "string"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "run_id",
+    "kind",
+    "build",
+    "scope",
+    "validity",
+    "process",
+    "tests"
+  ],
+  "title": "RunResult",
+  "type": "object"
+}

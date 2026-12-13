@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "ModuleEdge": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "resolved_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved To"
+        },
+        "status": {
+          "default": "unknown",
+          "title": "Status",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "default": "depends",
+          "title": "Type",
+          "type": "string"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Via"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "ModuleEdge",
+      "type": "object"
+    },
+    "ModuleGraph": {
+      "properties": {
+        "cycle_groups": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Cycle Groups",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/ModuleEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/ModuleNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "title": "ModuleGraph",
+      "type": "object"
+    },
+    "ModuleNode": {
+      "properties": {
+        "alias_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alias Of"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "ModuleNode",
+      "type": "object"
+    },
+    "ModuleRelationEdge": {
+      "properties": {
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "pr": {
+          "title": "Pr",
+          "type": "integer"
+        },
+        "provenance": {
+          "enum": [
+            "owned",
+            "shared_commit",
+            "via_helper"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pr",
+        "module",
+        "provenance"
+      ],
+      "title": "ModuleRelationEdge",
+      "type": "object"
+    },
+    "PrEdge": {
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "From"
+        },
+        "to": {
+          "title": "To",
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "contains",
+            "shares_commits",
+            "equivalent_commits",
+            "declared_depends",
+            "mentioned"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "title": "PrEdge",
+      "type": "object"
+    },
+    "PrGraph": {
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/PrEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "module_relation": {
+          "items": {
+            "$ref": "#/$defs/ModuleRelationEdge"
+          },
+          "title": "Module Relation",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/PrNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "title": "PrGraph",
+      "type": "object"
+    },
+    "PrNode": {
+      "properties": {
+        "foreign_base": {
+          "default": false,
+          "title": "Foreign Base",
+          "type": "boolean"
+        },
+        "head_sha": {
+          "title": "Head Sha",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "head_sha"
+      ],
+      "title": "PrNode",
+      "type": "object"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "module_graph": {
+      "$ref": "#/$defs/ModuleGraph"
+    },
+    "pr_graph": {
+      "$ref": "#/$defs/PrGraph"
+    },
+    "schema": {
+      "const": "oulab/dependency-graph/v1",
+      "default": "oulab/dependency-graph/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "module_graph",
+    "pr_graph"
+  ],
+  "title": "DependencyGraph",
+  "type": "object"
+}

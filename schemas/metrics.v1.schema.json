@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "ComparabilityKey": {
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "runner_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runner Class"
+        },
+        "transition": {
+          "title": "Transition",
+          "type": "string"
+        },
+        "universe_hash": {
+          "title": "Universe Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transition",
+        "mode",
+        "universe_hash"
+      ],
+      "title": "ComparabilityKey",
+      "type": "object"
+    },
+    "Counts": {
+      "properties": {
+        "confirmed_negative": {
+          "default": 0,
+          "title": "Confirmed Negative",
+          "type": "integer"
+        },
+        "confirmed_positive": {
+          "default": 0,
+          "title": "Confirmed Positive",
+          "type": "integer"
+        },
+        "excluded": {
+          "default": 0,
+          "title": "Excluded",
+          "type": "integer"
+        },
+        "unknown_membership": {
+          "default": 0,
+          "title": "Unknown Membership",
+          "type": "integer"
+        },
+        "unknown_status": {
+          "default": 0,
+          "title": "Unknown Status",
+          "type": "integer"
+        }
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "EngineInfo": {
+      "properties": {
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Sha"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "MetricRecord": {
+      "properties": {
+        "bounds": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bounds"
+        },
+        "counts": {
+          "$ref": "#/$defs/Counts"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "formula": {
+          "title": "Formula",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "formula"
+      ],
+      "title": "MetricRecord",
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "tip",
+        "anchor"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "TransitionRef": {
+      "properties": {
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "TransitionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "comparability_key": {
+      "$ref": "#/$defs/ComparabilityKey"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "metric_definition_version": {
+      "title": "Metric Definition Version",
+      "type": "integer"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MetricRecord"
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "schema": {
+      "const": "oulab/metrics/v1",
+      "default": "oulab/metrics/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snapshot Id"
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionRef"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engine",
+    "transition",
+    "metric_definition_version",
+    "comparability_key"
+  ],
+  "title": "Metrics",
+  "type": "object"
+}
