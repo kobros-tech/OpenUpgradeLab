@@ -20,9 +20,10 @@ Phase 4, implementation in progress. See `docs/implementation-checklist.md`.
 | Phase | Objective | State |
 |---|---|---|
 | R0 | skeleton, configuration, models, schemas, CLI surface | done |
-| R1 to R9 | collection, classification, graphs, integration, execution, E-MIG, metrics, CI, end to end | not started |
+| R1 | collection of sources into an immutable Snapshot (`oulab collect`) | done |
+| R2 to R9 | classification, graphs, integration, execution, E-MIG, metrics, CI, end to end | not started |
 
-Every stage command currently reports that it is not implemented and exits non-zero.
+`oulab collect` works. The other stage commands report that they are not implemented and exit non-zero.
 
 ## Use
 

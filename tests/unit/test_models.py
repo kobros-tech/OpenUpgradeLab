@@ -106,9 +106,8 @@ def test_snapshot_roundtrip_and_provenance(envelope):
         {
             **envelope,
             "schema": "oulab/snapshot/v1",
-            "sources": {
-                "target": {"repo": "OCA/OpenUpgrade", "branch": "20.0", "tip_sha": "a" * 40}
-            },
+            "observed_at": "2026-12-12T09:00:00+00:00",
+            "sources": {"target": {"repo": "OCA/OpenUpgrade", "branch": "20.0", "tip_sha": "a" * 40}},
             "prs": [
                 {
                     "number": 6133,

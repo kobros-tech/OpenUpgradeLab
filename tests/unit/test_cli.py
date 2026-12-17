@@ -7,6 +7,7 @@ from oulab import __version__
 from oulab.cli import COMMANDS, build_parser, main
 from oulab.exitcodes import ExitCode
 
+IMPLEMENTED = {"collect"}  # grows phase by phase
 DEFERRED = {"doctor", "schema"}  # deferred by decision F-8 (docs/decisions.md)
 
 
@@ -37,7 +38,7 @@ def test_version(capsys):
     assert __version__ in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("name", sorted(COMMANDS))
+@pytest.mark.parametrize("name", sorted(set(COMMANDS) - IMPLEMENTED))
 def test_every_stage_is_an_honest_stub(name, capsys):
     code = main([name])
     err = capsys.readouterr().err
@@ -58,7 +59,7 @@ def test_out_inside_git_worktree_is_refused(tmp_path, capsys):
 
 
 def test_out_outside_worktree_reaches_the_stub(tmp_path, capsys):
-    code = main(["--out", str(tmp_path / "out"), "collect"])
+    code = main(["--out", str(tmp_path / "out"), "verify"])
     assert code == int(ExitCode.USAGE_OR_CONFIG)
     assert "not implemented yet" in capsys.readouterr().err
 

@@ -45,6 +45,7 @@ def test_adopted_defaults_are_applied():
     assert cfg.stale_after_days == 14
     assert cfg.min_n == 3
     assert cfg.carry_forward is False
+    assert cfg.pr_scope.min_number is None  # the tracker issue number is used instead
 
 
 def test_generated_conflict_class_matches_verified_generated_files():

@@ -44,9 +44,7 @@ class PrEdge(BaseModel):
     from_: str | int = Field(alias="from")
     to: int
     # `mentioned` is a warning only and never an inclusion or a dependency (design 7.1).
-    type: Literal[
-        "contains", "shares_commits", "equivalent_commits", "declared_depends", "mentioned"
-    ]
+    type: Literal["contains", "shares_commits", "equivalent_commits", "declared_depends", "mentioned"]
 
 
 class ModuleRelationEdge(BaseModel):
@@ -63,8 +61,6 @@ class PrGraph(BaseModel):
 
 
 class DependencyGraph(Document):
-    schema_id: Literal["oulab/dependency-graph/v1"] = Field(
-        "oulab/dependency-graph/v1", alias="schema"
-    )
+    schema_id: Literal["oulab/dependency-graph/v1"] = Field("oulab/dependency-graph/v1", alias="schema")
     module_graph: ModuleGraph
     pr_graph: PrGraph

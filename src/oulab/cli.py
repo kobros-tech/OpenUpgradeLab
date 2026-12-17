@@ -7,18 +7,22 @@ implemented yet and exits non-zero: the engine never reports success without evi
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
 from oulab import __version__
-from oulab.config import ConfigError, load_config
+from oulab.collect import CollectError, collect, write_snapshot
+from oulab.config import ConfigError, github_token, load_config
 from oulab.exitcodes import ExitCode
 from oulab.paths import PathGuardError, assert_outside_git_worktree
+from oulab.sources.git import Git, GitError
+from oulab.sources.github import GitHubClient, GitHubError
 
 # command name -> (help text, phase that implements it)
 COMMANDS: dict[str, tuple[str, str]] = {
-    "collect": ("collect sources into an immutable Snapshot", "R1"),
+    "collect": ("collect sources into an immutable Snapshot", "R1"),  # implemented in R1
     "analyze": ("derive module states and the dependency graphs", "R2, R3"),
     "plan": ("select PRs, reduce to maximal heads, choose base modes", "R3, R4"),
     "integrate": ("preflight and build a SHA-pinned integration", "R4"),
@@ -72,13 +76,62 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"oulab: error: {exc}", file=sys.stderr)
         return int(ExitCode.USAGE_OR_CONFIG)
 
+    if args.command == "collect":
+        return _collect(args)
+
     _helptext, phase = COMMANDS[args.command]
     print(
-        f"oulab: '{args.command}' is not implemented yet (planned in {phase}); "
-        "no result was produced.",
+        f"oulab: '{args.command}' is not implemented yet (planned in {phase}); no result was produced.",
         file=sys.stderr,
     )
     return int(ExitCode.USAGE_OR_CONFIG)
+
+
+def _collect(args: argparse.Namespace) -> int:
+    for flag, value in (
+        ("--config", args.config),
+        ("--workdir", args.workdir),
+        ("--out", args.out),
+    ):
+        if value is None:
+            print(f"oulab: error: collect needs {flag}", file=sys.stderr)
+            return int(ExitCode.USAGE_OR_CONFIG)
+    if args.offline:
+        print("oulab: error: collect needs the network; --offline was given", file=sys.stderr)
+        return int(ExitCode.USAGE_OR_CONFIG)
+    cfg = load_config(args.config)
+    client = GitHubClient(token=github_token(), cache_dir=args.workdir / "http-cache")
+    try:
+        snapshot = collect(cfg, git=Git(), github=client, workdir=args.workdir)
+        directory = write_snapshot(args.out, snapshot)
+    except (CollectError, GitError, GitHubError) as exc:
+        print(f"oulab: error: {exc}", file=sys.stderr)
+        return int(ExitCode.USAGE_OR_CONFIG)
+    done = snapshot.completeness
+    summary = {
+        "snapshot": str(directory / "snapshot.yml"),
+        "snapshot_id": snapshot.snapshot_id,
+        "complete": done.complete,
+        "authenticated": done.github.authenticated,
+        "quota_remaining": done.github.quota_remaining,
+        "pr_refs_total": done.pr_refs_total,
+        "prs_in_scope": done.prs_in_scope,
+        "prs_without_metadata": done.prs_without_metadata,
+        "missing_fields": done.missing_fields,
+    }
+    if args.json:
+        print(json.dumps(summary, indent=2))
+    else:
+        for key, value in summary.items():
+            print(f"{key}: {value}")
+    if not done.complete:
+        print(
+            "oulab: warning: the Snapshot is incomplete; missing fields are unknown, not negative",
+            file=sys.stderr,
+        )
+        if args.require_complete:
+            return int(ExitCode.INCOMPLETE_INPUT)
+    return int(ExitCode.OK)
 
 
 if __name__ == "__main__":  # pragma: no cover

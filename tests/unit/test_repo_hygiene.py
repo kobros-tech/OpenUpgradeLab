@@ -10,16 +10,12 @@ FORBIDDEN_SUFFIXES = {".psql", ".dump", ".sql", ".bundle"}
 FORBIDDEN_NAMES = {"history.jsonl"}
 FORBIDDEN_DIRS = {"out", "work", "reports", "versions"}
 TEXT_SUFFIXES = {".py", ".md", ".yml", ".yaml", ".toml", ".json", ".txt"}
-SECRET = re.compile(
-    r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)"
-)
+SECRET = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)")
 
 
 def repo_files():
     for path in ROOT.rglob("*"):
-        if any(
-            part in SKIP_DIRS or part.endswith(".egg-info") for part in path.relative_to(ROOT).parts
-        ):
+        if any(part in SKIP_DIRS or part.endswith(".egg-info") for part in path.relative_to(ROOT).parts):
             continue
         yield path
 
@@ -37,9 +33,7 @@ def test_no_dumps_histories_or_report_directories():
 
 def test_no_version_specific_directories():
     version_dir = re.compile(r"^\d+\.\d+$")
-    bad = [
-        str(p.relative_to(ROOT)) for p in repo_files() if p.is_dir() and version_dir.match(p.name)
-    ]
+    bad = [str(p.relative_to(ROOT)) for p in repo_files() if p.is_dir() and version_dir.match(p.name)]
     assert bad == []
 
 

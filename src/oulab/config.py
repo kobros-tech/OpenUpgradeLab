@@ -89,6 +89,16 @@ class Tracker(BaseModel):
     title: str = "Migration to version {to}"
 
 
+class PrScope(BaseModel):
+    """PRs in scope for metadata: tracker-listed PRs plus PRs numbered at least min_number.
+
+    When min_number is None the tracker issue number is used, because the PRs of a transition are
+    opened after its tracker issue.
+    """
+
+    min_number: int | None = Field(default=None, ge=1)
+
+
 class RunnerProfile(BaseModel):
     python: str | None = None
     postgres: str | None = None
@@ -106,6 +116,7 @@ class TransitionConfig(BaseModel):
     odoo: OdooSource = Field(default_factory=OdooSource)
     coverage_file: str = DEFAULT_COVERAGE_TEMPLATE
     tracker: Tracker = Field(default_factory=Tracker)
+    pr_scope: PrScope = Field(default_factory=PrScope)
     artifact_rules: str | None = None
     conflict_classes: dict[str, list[str]] = Field(
         default_factory=lambda: {k: list(v) for k, v in DEFAULT_CONFLICT_CLASSES.items()}

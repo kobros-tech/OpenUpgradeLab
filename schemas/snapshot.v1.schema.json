@@ -64,6 +64,16 @@
           "title": "Missing Fields",
           "type": "array"
         },
+        "pr_refs_total": {
+          "default": 0,
+          "title": "Pr Refs Total",
+          "type": "integer"
+        },
+        "prs_in_scope": {
+          "default": 0,
+          "title": "Prs In Scope",
+          "type": "integer"
+        },
         "prs_without_metadata": {
           "default": 0,
           "title": "Prs Without Metadata",
@@ -94,12 +104,59 @@
         "path": {
           "title": "Path",
           "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoverageSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
         "path"
       ],
       "title": "CoverageFileRef",
+      "type": "object"
+    },
+    "CoverageSummary": {
+      "description": "Counts read from the pinned coverage file; statuses are human claims (design 4.4).",
+      "properties": {
+        "deleted": {
+          "title": "Deleted",
+          "type": "integer"
+        },
+        "existing": {
+          "title": "Existing",
+          "type": "integer"
+        },
+        "new": {
+          "title": "New",
+          "type": "integer"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "status_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Status Counts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rows",
+        "existing",
+        "new",
+        "deleted"
+      ],
+      "title": "CoverageSummary",
       "type": "object"
     },
     "EngineInfo": {
@@ -338,7 +395,25 @@
       "type": "object"
     },
     "TrackerClaim": {
+      "description": "A line of the tracker issue: a human claim, never evidence (design 5, 7.2).",
       "properties": {
+        "checked": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checked"
+        },
+        "is_module": {
+          "default": true,
+          "title": "Is Module",
+          "type": "boolean"
+        },
         "module": {
           "title": "Module",
           "type": "string"
@@ -346,6 +421,18 @@
         "pr": {
           "title": "Pr",
           "type": "integer"
+        },
+        "repo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repo"
         }
       },
       "required": [
@@ -405,6 +492,18 @@
       "default": null,
       "title": "Global Fingerprint"
     },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "pr_heads": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Pr Heads",
+      "type": "object"
+    },
     "prs": {
       "items": {
         "$ref": "#/$defs/PRRecord"
@@ -448,6 +547,7 @@
     "generated_at",
     "engine",
     "transition",
+    "observed_at",
     "sources",
     "completeness"
   ],
